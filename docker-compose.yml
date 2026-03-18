@@ -1,0 +1,21 @@
+services:
+  baseline:
+    build: .
+    command: uvicorn app_baseline:app --host 0.0.0.0 --port 8000 --workers 1
+    ports:
+      - "8001:8000"
+    container_name: rubert-baseline
+
+  onnx:
+    build: .
+    command: uvicorn app_onnx:app --host 0.0.0.0 --port 8000 --workers 1
+    ports:
+      - "8002:8000"
+    container_name: rubert-onnx
+
+  dynamic:
+    build: .
+    command: uvicorn app_dynamic_batch:app --host 0.0.0.0 --port 8000 --workers 1
+    ports:
+      - "8003:8000"
+    container_name: rubert-dynamic

@@ -1,0 +1,1 @@
+optimum-cli export onnx --model sergeyzh/rubert-mini-frida --task feature-extraction onnx_model/
